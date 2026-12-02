@@ -21,7 +21,9 @@ DATA = os.path.join(ROOT, "data")
 SLUG = "instagram-top-accounts"
 TITLE = "Most followed Instagram accounts: daily follower counts"
 SOURCE = "https://fastsocial.co/most-followed-instagram-accounts"
-STATS = "https://fastsocial.co/instagram-stats"
+# /instagram-stats now 301s here; method + columns live in this page's #data section
+STATS = SOURCE
+OPT_OUT = "https://fastsocial.co/data-request"
 GITHUB = "https://github.com/FastSocialCo/instagram-top-accounts"
 
 
@@ -119,7 +121,7 @@ def kaggle_meta(ref, m):
         "- **Collection:** the top 500 accounts are read every day, the rest every five days, at about 05:10 UTC. "
         "Readings start 25 Sep 2026. Counts are not estimated or adjusted.\n"
         "- **Accounts:** candidates come from Wikidata entries that list an Instagram username, plus a short hand-kept list. "
-        "Private accounts are left out, and accounts can opt out (%s#opt-out); removed accounts leave the whole history.\n"
+        "Private accounts are left out, and accounts can opt out at %s; removed accounts leave the whole history.\n"
         "- **Method and column notes:** %s#data\n\n"
         "## Update frequency\n"
         "Daily. A new version is published every morning (UTC) by an automated job from "
@@ -129,7 +131,7 @@ def kaggle_meta(ref, m):
         "- `latest.csv`: the newest reading per account, ordered by rank.\n\n"
         "## Licence\n"
         "CC BY 4.0. Credit \"FastSocial\" and link to %s.\n"
-        % (SOURCE, SOURCE, STATS, GITHUB, m["rows"], m["accounts"], m["start"], m["end"], SOURCE)
+        % (SOURCE, OPT_OUT, STATS, GITHUB, m["rows"], m["accounts"], m["start"], m["end"], SOURCE)
     )
     return {
         "title": "Most Followed Instagram Accounts Daily",
@@ -328,7 +330,7 @@ def zenodo():
         "keywords": ["Instagram", "social media", "followers", "time series", "open data"],
         "related_identifiers": [
             {"identifier": SOURCE, "relation": "isDerivedFrom", "resource_type": "dataset", "scheme": "url"},
-            {"identifier": STATS, "relation": "isDocumentedBy", "scheme": "url"},
+            {"identifier": STATS + "#data", "relation": "isDocumentedBy", "scheme": "url"},
             {"identifier": GITHUB, "relation": "isSupplementTo", "scheme": "url"},
         ],
     }}
