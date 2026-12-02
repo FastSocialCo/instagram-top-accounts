@@ -31,7 +31,7 @@ Public follower counts of the most-followed Instagram accounts, one row per acco
 - Counts are the public follower numbers shown on each profile. They are not estimated or adjusted.
 - The top 500 accounts are read every day. The rest are read every five days, so not every account has a row for every date.
 - Candidate accounts come from Wikidata entries that list an Instagram username, plus a short hand-kept list.
-- Private accounts are left out. Accounts can ask to be removed through the [data request form](https://fastsocial.co/data-request). Removed accounts are taken out of the whole history.
+- Private accounts are left out.
 - `rank` is the current rank, not the rank on the day of the reading.
 
 Full method: https://fastsocial.co/most-followed-instagram-accounts?ref=github-dataset#data
